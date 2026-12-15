@@ -1,0 +1,57 @@
+<section class="clients-page bg-white py-5">
+  <div class="container py-3">
+    <!-- Page Header -->
+    <div class="text-center mb-5">
+      <span class="text-uppercase fw-bold font-headings text-secondary small" style="letter-spacing: 2px;">
+        Our Clients
+      </span>
+      <h1 class="display-5 fw-bold text-dark font-headings mt-2">
+        TRUSTED BY LEADING ORGANIZATIONS
+      </h1>
+      <p class="text-muted mx-auto mb-0" style="max-width: 620px;">
+        We are proud to partner with institutions, commercial enterprises, and communities across Uganda in delivering
+        quality lighting, design, and construction solutions.
+      </p>
+    </div>
+
+    <!-- Uniform Responsive Clients Grid (Max 4 per row on laptop & desktop) -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 justify-content-center">
+      <div class="col" *ngFor="let client of clients">
+        <article class="client-card h-100">
+          <!-- Uniform White Logo Stage -->
+          <div class="client-logo-stage">
+            <img *ngIf="client.logoUrl; else textMark" [src]="client.logoUrl" [alt]="client.name + ' logo'"
+              class="client-logo-img" loading="lazy" decoding="async" />
+            <ng-template #textMark>
+              <span class="client-text-logo">{{ client.textLogo }}</span>
+            </ng-template>
+          </div>
+
+          <!-- Uniform Client Label -->
+          <div class="client-meta">
+            <h2 class="client-name font-headings mb-0">{{ client.name }}</h2>
+            <p class="client-subtitle mb-0" *ngIf="client.subtitle">{{ client.subtitle }}</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Bottom CTA -->
+    <div
+      class="card bg-dark text-white border-0 p-4 p-md-5 mt-5 text-center shadow-lg position-relative overflow-hidden"
+      style="border-radius: 8px; border-left: 5px solid var(--brand-yellow) !important;">
+      <div class="position-relative z-2">
+        <h3 class="fw-bold font-headings mb-3" style="color: var(--brand-yellow);">
+          Ready to get started?
+        </h3>
+        <p class="text-white-50 mx-auto mb-4" style="max-width: 600px;">
+          Planning an upcoming construction, renovation, or bespoke lighting installation? Get in touch with our team to
+          discuss your project.
+        </p>
+        <a routerLink="/contact" class="btn btn-brand-yellow font-headings fw-bold px-4 py-2">
+          Start a Project
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
