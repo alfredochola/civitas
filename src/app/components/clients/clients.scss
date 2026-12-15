@@ -20,6 +20,7 @@
 }
 
 .client-logo-stage {
+  position: relative;
   height: 185px;
   width: 100%;
   background-color: #ffffff;
@@ -27,15 +28,60 @@
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
+  overflow: hidden;
+}
+
+.skeleton-placeholder {
+  position: absolute;
+  inset: 1.25rem;
+  border-radius: 6px;
+  background-color: #f1f3f5;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.skeleton-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.7) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: client-skeleton-sweep 1.5s infinite ease-in-out;
+}
+
+@keyframes client-skeleton-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 .client-logo-img {
+  position: relative;
+  z-index: 2;
   max-width: 100%;
   max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
   display: block;
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(1.02);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &.loaded {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
 }
 
 .client-text-logo {

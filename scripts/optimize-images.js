@@ -8,6 +8,9 @@ const PROJECTS_JSON = path.join(__dirname, '..', 'src', 'assets', 'data', 'proje
 const LIGHTS_DIR = path.join(__dirname, '..', 'public', 'assets', 'lights');
 const LIGHTS_JSON = path.join(__dirname, '..', 'src', 'assets', 'data', 'lights.json');
 
+const CLIENTS_DIR = path.join(__dirname, '..', 'public', 'assets', 'clients');
+const CLIENTS_TS = path.join(__dirname, '..', 'src', 'app', 'components', 'clients', 'clients.ts');
+
 const HOME_HTML = path.join(__dirname, '..', 'src', 'app', 'components', 'home', 'home.html');
 
 const RAW_EXTS = ['.png', '.jpg', '.jpeg'];
@@ -98,7 +101,7 @@ async function processDirectory(categoryName, dirPath, jsonPath) {
   }
 
   // Update json paths to .webp if needed
-  if (fs.existsSync(jsonPath)) {
+  if (jsonPath && fs.existsSync(jsonPath)) {
     let jsonContent = fs.readFileSync(jsonPath, 'utf-8');
     const updatedJson = jsonContent.replace(/\.(png|jpg|jpeg)(",?)/gi, '.webp$2');
     if (updatedJson !== jsonContent) {
@@ -115,6 +118,7 @@ async function optimizeAll() {
 
   const projResult = await processDirectory('Projects', PROJECTS_DIR, PROJECTS_JSON);
   const lightsResult = await processDirectory('Lights', LIGHTS_DIR, LIGHTS_JSON);
+  const clientsResult = await processDirectory('Clients', CLIENTS_DIR);
 
   // Update home.html if references exist
   if (fs.existsSync(HOME_HTML)) {
@@ -126,8 +130,21 @@ async function optimizeAll() {
     fs.writeFileSync(HOME_HTML, homeContent, 'utf-8');
   }
 
-  const totalThumbs = projResult.thumbCount + lightsResult.thumbCount;
-  const totalRaws = projResult.rawCount + lightsResult.rawCount;
+  // Update clients.ts if references exist
+  if (fs.existsSync(CLIENTS_TS)) {
+    let clientsContent = fs.readFileSync(CLIENTS_TS, 'utf-8');
+    const updatedClients = clientsContent.replace(
+      /assets\/clients\/([^"']+)\.(png|jpg|jpeg)/gi,
+      'assets/clients/$1.webp'
+    );
+    if (updatedClients !== clientsContent) {
+      fs.writeFileSync(CLIENTS_TS, updatedClients, 'utf-8');
+      console.log('Updated clients.ts paths.');
+    }
+  }
+
+  const totalThumbs = projResult.thumbCount + lightsResult.thumbCount + clientsResult.thumbCount;
+  const totalRaws = projResult.rawCount + lightsResult.rawCount + clientsResult.rawCount;
 
   console.log('\n=== Optimizer Summary ===');
   console.log(`Raw images converted:  ${totalRaws}`);

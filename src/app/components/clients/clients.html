@@ -20,8 +20,23 @@
         <article class="client-card h-100">
           <!-- Uniform White Logo Stage -->
           <div class="client-logo-stage">
-            <img *ngIf="client.logoUrl; else textMark" [src]="client.logoUrl" [alt]="client.name + ' logo'"
-              class="client-logo-img" loading="lazy" decoding="async" />
+            <ng-container *ngIf="client.logoUrl; else textMark">
+              <!-- Soft Skeleton Shimmer Placeholder (shows only while loading) -->
+              <div *ngIf="!imageLoadedMap[getThumbUrl(client.logoUrl)]" class="skeleton-placeholder">
+                <div class="skeleton-shimmer"></div>
+              </div>
+
+              <img
+                [src]="getThumbUrl(client.logoUrl)"
+                [alt]="client.name + ' logo'"
+                class="client-logo-img"
+                [class.loaded]="imageLoadedMap[getThumbUrl(client.logoUrl)]"
+                (load)="onImageLoad(getThumbUrl(client.logoUrl))"
+                (error)="$any($event.target).src = client.logoUrl"
+                loading="lazy"
+                decoding="async"
+              />
+            </ng-container>
             <ng-template #textMark>
               <span class="client-text-logo">{{ client.textLogo }}</span>
             </ng-template>
